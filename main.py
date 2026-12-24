@@ -14,10 +14,10 @@ struct import entirely.
 """
 import os
 
-inp = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-outp = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-name = os.listdir(inp)[0]
-fd = os.open(inp + "/" + name, os.O_RDONLY)
+idir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+odir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+name = os.listdir(idir)[0]
+fd = os.open(idir + "/" + name, os.O_RDONLY)
 data = os.read(fd, 1 << 21)
 os.close(fd)
 
@@ -66,7 +66,7 @@ else:
             i = j
         out = b"".join(res)
 
-ofd = os.open(outp + "/" + name[:-3] + ".out",
+ofd = os.open(odir + "/" + name[:-3] + ".out",
               os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
 os.writev(ofd, [out, b"\n"])
 os._exit(0)
