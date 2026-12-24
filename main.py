@@ -17,9 +17,8 @@ import os
 idir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
 odir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 name = os.listdir(idir)[0]
-fd = os.open(idir + "/" + name, os.O_RDONLY)
-data = os.read(fd, 1 << 21)
-os.close(fd)
+with open(idir + "/" + name, "rb") as fh:
+    data = fh.read()
 
 if len(data) < 3072:
     # Small line: plain loop, no struct import cost.
